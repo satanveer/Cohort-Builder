@@ -1,0 +1,118 @@
+{
+  "patient": [
+    {
+      "name": "patient_id",
+      "type": "number"
+    },
+    {
+      "name": "centre_id",
+      "type": "number"
+    },
+    {
+      "name": "cohort",
+      "type": "string"
+    },
+    {
+      "name": "gender",
+      "type": "string"
+    },
+    {
+      "name": "self_reported_race",
+      "type": "string"
+    },
+    {
+      "name": "self_reported_ethnicity",
+      "type": "string"
+    },
+    {
+      "name": "age_at_diagnosis",
+      "type": "number"
+    },
+    {
+      "name": "prior_malignancy",
+      "type": "string"
+    },
+    {
+      "name": "publication",
+      "type": "string"
+    }
+  ],
+  "sample": [
+    {
+      "name": "sample_id",
+      "type": "string"
+    },
+    {
+      "name": "patient_id",
+      "type": "number"
+    },
+    {
+      "name": "timepoint",
+      "type": "number"
+    },
+    {
+      "name": "is_replapse",
+      "type": "string"
+    },
+    {
+      "name": "is_denovo",
+      "type": "string"
+    },
+    {
+      "name": "is_transformed",
+      "type": "string"
+    },
+    {
+      "name": "specific_dx_at_acquisition_mdsmpn",
+      "type": "boolean"
+    },
+    {
+      "name": "non_aml_mdsmpn_specific_dx_at_acquisition",
+      "type": "boolean"
+    },
+    {
+      "name": "dx_at_inclusion",
+      "type": "string"
+    },
+    {
+      "name": "specific_dx_at_inclusion",
+      "type": "string"
+    },
+    {
+      "name": "eln2017_criteria",
+      "type": "string"
+    },
+    {
+      "name": "dx_at_specimen_acquisition",
+      "type": "string"
+    },
+    {
+      "name": "specific_dx_at_acquisition",
+      "type": "string"
+    },
+    {
+      "name": "age_at_specimen_acquisition",
+      "type": "number"
+    },
+    {
+      "name": "specimen_groups",
+      "type": "string"
+    },
+    {
+      "name": "disease_stage_at_specimen_collection",
+      "type": "string"
+    },
+    {
+      "name": "specimen_type",
+      "type": "string"
+    },
+    {
+      "name": "rnaseq_availability",
+      "type": "string"
+    },
+    {
+      "name": "exomeseq_available",
+      "type": "string"
+    }
+  ]
+}

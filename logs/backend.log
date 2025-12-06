@@ -1,0 +1,144 @@
+ * Serving Flask app 'app'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5003
+ * Running on http://192.168.29.73:5003
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 974-187-877
+127.0.0.1 - - [06/Dec/2025 17:49:22] "POST /api/cohort HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2025 17:49:39] "OPTIONS /api/cohort HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2025 17:49:42] "[35m[1mPOST /api/cohort HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "/Users/tanveer/Documents/cohort/backend/llm.py", line 783, in get_filters_from_llm
+    return _mock_filters(user_query, schema_metadata, conversation_state)
+  File "/Users/tanveer/Documents/cohort/backend/llm.py", line 276, in _mock_filters
+    "suggested_options": options,
+                         ^^^^^^^
+UnboundLocalError: cannot access local variable 'options' where it is not associated with a value
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 1478, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 1458, in wsgi_app
+    response = self.handle_exception(e)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 1455, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 869, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 867, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 852, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/tanveer/Documents/cohort/backend/app.py", line 104, in cohort
+    filters = get_filters_from_llm(user_query, schema_metadata, conversation_state)
+  File "/Users/tanveer/Documents/cohort/backend/llm.py", line 787, in get_filters_from_llm
+    return _mock_filters(user_query, schema_metadata, conversation_state)
+  File "/Users/tanveer/Documents/cohort/backend/llm.py", line 276, in _mock_filters
+    "suggested_options": options,
+                         ^^^^^^^
+UnboundLocalError: cannot access local variable 'options' where it is not associated with a value
+127.0.0.1 - - [06/Dec/2025 17:49:51] "OPTIONS /api/cohort HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2025 17:49:55] "[35m[1mPOST /api/cohort HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "/Users/tanveer/Documents/cohort/backend/llm.py", line 783, in get_filters_from_llm
+    return _mock_filters(user_query, schema_metadata, conversation_state)
+  File "/Users/tanveer/Documents/cohort/backend/llm.py", line 276, in _mock_filters
+    "suggested_options": options,
+                         ^^^^^^^
+UnboundLocalError: cannot access local variable 'options' where it is not associated with a value
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 1478, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 1458, in wsgi_app
+    response = self.handle_exception(e)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 1455, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 869, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 867, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 852, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/tanveer/Documents/cohort/backend/app.py", line 104, in cohort
+    filters = get_filters_from_llm(user_query, schema_metadata, conversation_state)
+  File "/Users/tanveer/Documents/cohort/backend/llm.py", line 787, in get_filters_from_llm
+    return _mock_filters(user_query, schema_metadata, conversation_state)
+  File "/Users/tanveer/Documents/cohort/backend/llm.py", line 276, in _mock_filters
+    "suggested_options": options,
+                         ^^^^^^^
+UnboundLocalError: cannot access local variable 'options' where it is not associated with a value
+127.0.0.1 - - [06/Dec/2025 17:50:18] "OPTIONS /api/cohort HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2025 17:50:20] "POST /api/cohort HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2025 17:50:33] "OPTIONS /api/cohort HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2025 17:50:37] "[35m[1mPOST /api/cohort HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "/Users/tanveer/Documents/cohort/backend/llm.py", line 783, in get_filters_from_llm
+    return _mock_filters(user_query, schema_metadata, conversation_state)
+  File "/Users/tanveer/Documents/cohort/backend/llm.py", line 276, in _mock_filters
+    "suggested_options": options,
+                         ^^^^^^^
+UnboundLocalError: cannot access local variable 'options' where it is not associated with a value
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 1478, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 1458, in wsgi_app
+    response = self.handle_exception(e)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 1455, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 869, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 867, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/flask/app.py", line 852, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/tanveer/Documents/cohort/backend/app.py", line 104, in cohort
+    filters = get_filters_from_llm(user_query, schema_metadata, conversation_state)
+  File "/Users/tanveer/Documents/cohort/backend/llm.py", line 787, in get_filters_from_llm
+    return _mock_filters(user_query, schema_metadata, conversation_state)
+  File "/Users/tanveer/Documents/cohort/backend/llm.py", line 276, in _mock_filters
+    "suggested_options": options,
+                         ^^^^^^^
+UnboundLocalError: cannot access local variable 'options' where it is not associated with a value
+ * Detected change in '/Users/tanveer/Documents/cohort/backend/llm.py', reloading
+ * Restarting with stat
+Traceback (most recent call last):
+  File "/Users/tanveer/Documents/cohort/backend/app.py", line 10, in <module>
+    from llm import get_filters_from_llm
+  File "/Users/tanveer/Documents/cohort/backend/llm.py", line 175
+    "column": "age_at_diagnosis",
+IndentationError: unexpected indent
