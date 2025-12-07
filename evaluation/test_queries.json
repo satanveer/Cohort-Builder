@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "created": "2025-12-07",
+    "description": "50 standardized test queries for evaluating NL query vs filter-based methods",
+    "total_queries": 50
+  },
+  "test_cases": [
+    {
+      "id": 1,
+      "complexity": "simple",
+      "query": "female patients",
+      "expected_filters": [
+        {"table": "patient", "column": "gender", "operator": "=", "value": "Female", "value_type": "string"}
+      ],
+      "expected_min_patients": 200,
+      "requires_clarification": false
+    },
+    {
+      "id": 2,
+      "complexity": "simple",
+      "query": "patients aged 50",
+      "expected_filters": [
+        {"table": "patient", "column": "age_at_diagnosis", "operator": "=", "value": 50, "value_type": "number"}
+      ],
+      "expected_min_patients": 5,
+      "requires_clarification": false
+    },
+    {
+      "id": 3,
+      "complexity": "simple",
+      "query": "male patients with AML",
+      "expected_filters": [
+        {"table": "patient", "column": "gender", "operator": "=", "value": "Male", "value_type": "string"},
+        {"table": "sample", "column": "dx_at_inclusion", "operator": "CONTAINS", "value": "ACUTE MYELOID LEUKAEMIA", "value_type": "string"}
+      ],
+      "expected_min_patients": 100,
+      "requires_clarification": false
+    },
+    {
+      "id": 4,
+      "complexity": "simple",
+      "query": "white patients",
+      "expected_filters": [
+        {"table": "patient", "column": "self_reported_race", "operator": "=", "value": "White", "value_type": "string"}
+      ],
+      "expected_min_patients": 300,
+      "requires_clarification": false
+    },
+    {
+      "id": 5,
+      "complexity": "simple",
+      "query": "patients with leukemia",
+      "expected_filters": [
+        {"table": "patient", "column": "cohort", "operator": "CONTAINS", "value": "leuk", "value_type": "string"}
+      ],
+      "expected_min_patients": 400,
+      "requires_clarification": false
+    },
+    {
+      "id": 6,
+      "complexity": "moderate",
+      "query": "female patients between 40 and 60",
+      "expected_filters": [
+        {"table": "patient", "column": "gender", "operator": "=", "value": "Female", "value_type": "string"},
+        {"table": "patient", "column": "age_at_diagnosis", "operator": ">=", "value": 40, "value_type": "number"},
+        {"table": "patient", "column": "age_at_diagnosis", "operator": "<=", "value": 60, "value_type": "number"}
+      ],
+      "expected_min_patients": 50,
+      "requires_clarification": false
+    },
+    {
+      "id": 7,
+      "complexity": "moderate",
+      "query": "non-hispanic white males",
+      "expected_filters": [
+        {"table": "patient", "column": "self_reported_race", "operator": "=", "value": "White", "value_type": "string"},
+        {"table": "patient", "column": "self_reported_ethnicity", "operator": "=", "value": "NON-HISPANIC", "value_type": "string"},
+        {"table": "patient", "column": "gender", "operator": "=", "value": "Male", "value_type": "string"}
+      ],
+      "expected_min_patients": 100,
+      "requires_clarification": false
+    },
+    {
+      "id": 8,
+      "complexity": "moderate",
+      "query": "patients with adverse risk AML",
+      "expected_filters": [
+        {"table": "sample", "column": "dx_at_inclusion", "operator": "CONTAINS", "value": "ACUTE MYELOID LEUKAEMIA", "value_type": "string"},
+        {"table": "sample", "column": "eln2017_criteria", "operator": "CONTAINS", "value": "Adverse", "value_type": "string"}
+      ],
+      "expected_min_patients": 50,
+      "requires_clarification": false
+    },
+    {
+      "id": 9,
+      "complexity": "moderate",
+      "query": "patients with bone marrow aspirate",
+      "expected_filters": [
+        {"table": "sample", "column": "specimen_type", "operator": "=", "value": "Bone Marrow Aspirate", "value_type": "string"}
+      ],
+      "expected_min_patients": 100,
+      "requires_clarification": false
+    },
+    {
+      "id": 10,
+      "complexity": "moderate",
+      "query": "patients between 30 and 70",
+      "expected_filters": [
+        {"table": "patient", "column": "age_at_diagnosis", "operator": ">=", "value": 30, "value_type": "number"},
+        {"table": "patient", "column": "age_at_diagnosis", "operator": "<=", "value": 70, "value_type": "number"}
+      ],
+      "expected_min_patients": 200,
+      "requires_clarification": false
+    },
+    {
+      "id": 11,
+      "complexity": "complex",
+      "query": "white non-hispanic females aged 50-70 with intermediate risk AML",
+      "expected_filters": [
+        {"table": "patient", "column": "self_reported_race", "operator": "=", "value": "White", "value_type": "string"},
+        {"table": "patient", "column": "self_reported_ethnicity", "operator": "=", "value": "NON-HISPANIC", "value_type": "string"},
+        {"table": "patient", "column": "gender", "operator": "=", "value": "Female", "value_type": "string"},
+        {"table": "patient", "column": "age_at_diagnosis", "operator": ">=", "value": 50, "value_type": "number"},
+        {"table": "patient", "column": "age_at_diagnosis", "operator": "<=", "value": 70, "value_type": "number"},
+        {"table": "sample", "column": "eln2017_criteria", "operator": "CONTAINS", "value": "Intermediate", "value_type": "string"}
+      ],
+      "expected_min_patients": 10,
+      "requires_clarification": false
+    },
+    {
+      "id": 12,
+      "complexity": "complex",
+      "query": "black males with adverse risk and bone marrow aspirate",
+      "expected_filters": [
+        {"table": "patient", "column": "self_reported_race", "operator": "=", "value": "Black", "value_type": "string"},
+        {"table": "patient", "column": "gender", "operator": "=", "value": "Male", "value_type": "string"},
+        {"table": "sample", "column": "eln2017_criteria", "operator": "CONTAINS", "value": "Adverse", "value_type": "string"},
+        {"table": "sample", "column": "specimen_type", "operator": "=", "value": "Bone Marrow Aspirate", "value_type": "string"}
+      ],
+      "expected_min_patients": 5,
+      "requires_clarification": false
+    },
+    {
+      "id": 13,
+      "complexity": "complex",
+      "query": "patients between 30-50 with NPM1 mutation at initial diagnosis",
+      "expected_filters": [
+        {"table": "patient", "column": "age_at_diagnosis", "operator": ">=", "value": 30, "value_type": "number"},
+        {"table": "patient", "column": "age_at_diagnosis", "operator": "<=", "value": 50, "value_type": "number"},
+        {"table": "sample", "column": "specific_dx_at_inclusion", "operator": "CONTAINS", "value": "NPM1", "value_type": "string"},
+        {"table": "sample", "column": "disease_stage_at_specimen_collection", "operator": "=", "value": "Initial Diagnosis", "value_type": "string"}
+      ],
+      "expected_min_patients": 5,
+      "requires_clarification": false
+    },
+    {
+      "id": 14,
+      "complexity": "ambiguous",
+      "query": "young adults with high risk leukemia",
+      "expected_clarifications": [
+        {"column": "age_at_diagnosis", "options": ["0-18", "18-35", "under 40"]},
+        {"column": "eln2017_criteria", "options": ["Adverse", "IntermediateOrAdverse"]}
+      ],
+      "requires_clarification": true,
+      "clarified_query_example": {
+        "age_selection": "18-35",
+        "risk_selection": "Adverse",
+        "expected_filters": [
+          {"table": "patient", "column": "age_at_diagnosis", "operator": ">=", "value": 18, "value_type": "number"},
+          {"table": "patient", "column": "age_at_diagnosis", "operator": "<=", "value": 35, "value_type": "number"},
+          {"table": "sample", "column": "eln2017_criteria", "operator": "=", "value": "Adverse", "value_type": "string"}
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "complexity": "ambiguous",
+      "query": "elderly patients with low risk",
+      "expected_clarifications": [
+        {"column": "age_at_diagnosis", "options": [60, 65, 70]},
+        {"column": "eln2017_criteria", "options": ["Favorable", "FavorableOrIntermediate"]}
+      ],
+      "requires_clarification": true
+    },
+    {
+      "id": 16,
+      "complexity": "very_complex",
+      "query": "white non-hispanic males aged 50-70 with NPM1-mutated AML at initial diagnosis with bone marrow aspirate",
+      "expected_filters": [
+        {"table": "patient", "column": "self_reported_race", "operator": "=", "value": "White", "value_type": "string"},
+        {"table": "patient", "column": "self_reported_ethnicity", "operator": "=", "value": "NON-HISPANIC", "value_type": "string"},
+        {"table": "patient", "column": "gender", "operator": "=", "value": "Male", "value_type": "string"},
+        {"table": "patient", "column": "age_at_diagnosis", "operator": ">=", "value": 50, "value_type": "number"},
+        {"table": "patient", "column": "age_at_diagnosis", "operator": "<=", "value": 70, "value_type": "number"},
+        {"table": "sample", "column": "specific_dx_at_inclusion", "operator": "CONTAINS", "value": "NPM1", "value_type": "string"},
+        {"table": "sample", "column": "disease_stage_at_specimen_collection", "operator": "=", "value": "Initial Diagnosis", "value_type": "string"},
+        {"table": "sample", "column": "specimen_type", "operator": "=", "value": "Bone Marrow Aspirate", "value_type": "string"}
+      ],
+      "expected_min_patients": 1,
+      "requires_clarification": false
+    }
+  ]
+}

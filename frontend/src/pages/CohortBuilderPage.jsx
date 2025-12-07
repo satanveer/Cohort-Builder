@@ -32,6 +32,15 @@ export default function CohortBuilderPage() {
     try {
       const data = await fetchCohort(payload);
       setDebugInfo(data.debug || null);
+      
+      // Check for warnings about unsupported terms
+      if (data.has_warnings && data.warnings) {
+        const warningMsg = data.warnings.join(" ");
+        setError(warningMsg);
+        setResult(null);
+        return;
+      }
+      
       if (data.requires_clarification) {
         setClarificationPrompt({
           questions: data.clarification_questions || [],
@@ -118,8 +127,34 @@ export default function CohortBuilderPage() {
       />
 
       {error && (
-        <div className="bg-rose-50 text-rose-700 border border-rose-100 px-4 py-2 rounded">
-          {error}
+        <div className="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-400 rounded-xl px-6 py-5 shadow-lg">
+          <div className="flex items-start gap-4">
+            <div className="flex-shrink-0 text-3xl mt-1">⚠️</div>
+            <div className="flex-1">
+              <h3 className="font-bold text-amber-900 text-lg mb-3 flex items-center gap-2">
+                Unable to Process Query
+              </h3>
+              <div className="space-y-2 text-sm">
+                {error.split('\n').map((line, idx) => {
+                  if (line.includes('❌')) {
+                    return (
+                      <p key={idx} className="text-red-700 font-semibold bg-red-50 px-3 py-2 rounded-md border border-red-200">
+                        {line}
+                      </p>
+                    );
+                  }
+                  if (line.includes('✅')) {
+                    return (
+                      <p key={idx} className="text-green-700 font-medium bg-green-50 px-3 py-2 rounded-md border border-green-200">
+                        {line}
+                      </p>
+                    );
+                  }
+                  return <p key={idx} className="text-amber-800">{line}</p>;
+                })}
+              </div>
+            </div>
+          </div>
         </div>
       )}
 

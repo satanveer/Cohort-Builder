@@ -106,6 +106,12 @@ def cohort():
     filters = apply_clarifications(filters, clarifications)
     debug["filters_after_clarification"] = filters
 
+    # Check if there are warnings about unsupported terms
+    if filters.get("has_warnings"):
+        debug["warnings"] = filters.get("warnings", [])
+        warning_message = "\n".join(filters.get("warnings", []))
+        return jsonify({"error": warning_message, "debug": debug}), 400
+
     if filters.get("requires_clarification"):
         debug["requires_clarification"] = True
         return jsonify(

@@ -26,10 +26,12 @@ The Cohort Builder allows clinical researchers to query patient databases using 
 ### Key Features
 
 ✅ **Natural Language Queries** - Type queries like "show elderly female patients with leukemia"  
-✅ **Multi-Turn Clarification** - System asks for clarification on ambiguous terms  
+✅ **Intelligent Clarification** - Single dialog handles multiple ambiguous terms simultaneously  
+✅ **Smart Error Handling** - Helpful warnings for unsupported terms with actionable suggestions  
 ✅ **Dynamic Schema** - Automatically adapts to CSV data structure  
 ✅ **Complex Filtering** - Supports 10+ simultaneous filters across multiple tables  
 ✅ **Real-Time Results** - Instant query execution with pagination  
+✅ **Enhanced UX** - Visual feedback with color-coded selections and clear guidance  
 ✅ **Debug Mode** - Full visibility into LLM responses and SQL generation  
 
 ---
@@ -477,10 +479,6 @@ The system automatically detects and asks for clarification on:
 ### Risk Terms
 - **high risk** → Adverse, IntermediateOrAdverse?
 - **low risk** → Favorable, FavorableOrIntermediate?
-
-### Lab Values
-- **high wbc** → >15k, >20k, >30k?
-- **low platelets** → <50k, <100k, <150k?
 
 ---
 

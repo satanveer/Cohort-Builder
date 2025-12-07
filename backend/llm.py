@@ -250,6 +250,46 @@ def _mock_filters(user_query: str, schema_metadata: Dict[str, List[Dict[str, str
 
     lowered = user_query.lower()
     
+    # Check for unrecognized medical/lab terms that users might expect but aren't in our schema
+    # Get all available columns from schema
+    available_columns = set()
+    for table_info in schema_metadata.get("tables", {}).values():
+        available_columns.update(table_info.get("columns", {}).keys())
+    
+    # Common medical/lab terms that users might search for
+    COMMON_MEDICAL_TERMS = {
+        "wbc": "white blood cell count",
+        "white blood cell": "white blood cell count",
+        "platelet": "platelet count",
+        "hemoglobin": "hemoglobin level",
+        "blast": "blast percentage",
+        "lab value": "laboratory values",
+        "lab result": "laboratory results",
+        "abnormal lab": "abnormal laboratory values",
+    }
+    
+    # Detect unsupported medical terms
+    detected_terms = []
+    for term, description in COMMON_MEDICAL_TERMS.items():
+        if term in lowered:
+            detected_terms.append(description)
+    
+    # If unsupported terms found, return clear warning
+    if detected_terms:
+        terms_str = ", ".join(detected_terms)
+        return {
+            "conditions": conditions,
+            "logical_operator": logical_operator,
+            "requires_clarification": False,
+            "has_warnings": True,
+            "warnings": [
+                f"❌ Cannot search by: {terms_str}",
+                "This database does not contain individual lab values or test results.",
+                "✅ Try searching by: age, gender, race, ethnicity, diagnosis type, ELN2017 risk category (Favorable/Intermediate/Adverse), or molecular markers (NPM1, FLT3, etc.)"
+            ],
+            "notes": "Query contains unsupported fields.",
+        }
+    
     # Define ambiguous terms that require clarification
     AMBIGUOUS_AGE_TERMS = {
         "elderly": {"column": "age_at_diagnosis", "question": "What minimum age do you mean by 'elderly'?", "options": [60, 65, 70]},
@@ -261,13 +301,6 @@ def _mock_filters(user_query: str, schema_metadata: Dict[str, List[Dict[str, str
     AMBIGUOUS_DISEASE_TERMS = {
         "high risk": {"column": "eln2017_criteria", "question": "Which risk category for 'high risk'?", "options": ["Adverse", "IntermediateOrAdverse"]},
         "low risk": {"column": "eln2017_criteria", "question": "Which risk category for 'low risk'?", "options": ["Favorable", "FavorableOrIntermediate"]},
-        "recent": {"column": "timepoint", "question": "What timeframe for 'recent'?", "options": ["Last 6 months", "Last year", "Last 2 years"]},
-    }
-    
-    AMBIGUOUS_LAB_TERMS = {
-        "high wbc": {"column": "wbc_count", "question": "What WBC threshold for 'high'?", "options": [">15k", ">20k", ">30k"]},
-        "low platelets": {"column": "platelet_count", "question": "What platelet count for 'low'?", "options": ["<50k", "<100k", "<150k"]},
-        "abnormal": {"column": "lab_value", "question": "What specific abnormality?", "options": ["Above normal", "Below normal", "Either"]},
     }
     
     # Check for ambiguous age terms FIRST (before filling in values)
@@ -295,28 +328,7 @@ def _mock_filters(user_query: str, schema_metadata: Dict[str, List[Dict[str, str
             })
             clarified_columns.add(config["column"])
     
-    for term, config in AMBIGUOUS_LAB_TERMS.items():
-        if term in lowered and config["column"] not in clarified_columns:
-            requires_clarification = True
-            questions.append(f"You said '{term}'. {config['question']}")
-            fields.append({
-                "column": config["column"],
-                "table": "sample",
-                "question": config["question"],
-                "suggested_options": config["options"],
-            })
-            clarified_columns.add(config["column"])
-    
     # If clarification is needed, return early (don't fill in other filters yet)
-    if requires_clarification:
-        return {
-            "conditions": conditions,
-            "logical_operator": logical_operator,
-            "requires_clarification": True,
-            "clarification_questions": questions,
-            "clarification_fields": fields,
-            "notes": "Ambiguous terms detected - clarification needed",
-        }
     if requires_clarification:
         return {
             "conditions": conditions,
