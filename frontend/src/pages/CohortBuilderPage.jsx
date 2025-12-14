@@ -11,6 +11,7 @@ const PAGE_SIZE = 20;
 
 export default function CohortBuilderPage() {
   const [query, setQuery] = useState("");
+  const [showExamples, setShowExamples] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState(null);
@@ -22,7 +23,7 @@ export default function CohortBuilderPage() {
 
   const loadCohort = async (opts = {}) => {
     const payload = {
-      query,
+      query: opts.query !== undefined ? opts.query : query,
       page: opts.page || 1,
       pageSize: PAGE_SIZE,
       clarifications: opts.clarifications !== undefined ? opts.clarifications : clarifications,
@@ -104,53 +105,110 @@ export default function CohortBuilderPage() {
     return { ageBuckets, genderCounts };
   }, [result]);
 
-  return (
-    <div className="max-w-7xl mx-auto px-6 py-8 space-y-6">
-      <header className="flex items-center justify-between">
-        <div>
-          <p className="text-sm uppercase tracking-wide text-ink-300">LLM-powered</p>
-          <h1 className="text-3xl font-bold text-ink-900">Cohort Builder</h1>
-          <p className="text-ink-500 mt-1">
-            Build cohorts over patient and sample tables with free-text search and guided clarifications.
-          </p>
-        </div>
-        <div className="px-3 py-1 rounded-full bg-white shadow text-xs text-ink-500 border border-slate-200">
-          Backend: Flask · Frontend: React
-        </div>
-      </header>
+  const quickQueries = [
+    "patients with aml and age over 60",
+    "female patients with mds and rnaseq available",
+    "samples with dx_at_inclusion contains acute myeloid leukemia",
+    "patients in waves1+2 with prior malignancy = yes",
+    "samples where specimen_type is blood and disease_stage_at_specimen_collection is relapse",
+    "male patients with eln2017_criteria = adverse and age between 30 and 50",
+  ];
 
-      <SearchBar
-        query={query}
-        onChange={setQuery}
-        onSubmit={handleSubmitQuery}
-        loading={loading}
-      />
+  return (
+    <div className="max-w-7xl mx-auto px-6 py-10 space-y-6 animate-fade-slide">
+      <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl shadow-indigo-50/60 dark:shadow-slate-900/50 p-8 space-y-6 transition-colors duration-200">
+        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="space-y-2">
+            <p className="text-sm uppercase tracking-wide text-ink-300 dark:text-slate-400">LLM-powered</p>
+            <h1 className="text-3xl font-bold text-ink-900 dark:text-white">Cohort Builder</h1>
+            <p className="text-ink-500 dark:text-slate-300">
+              Build cohorts over patient and sample tables with free-text search and guided clarifications.
+            </p>
+            <div className="flex flex-wrap gap-2 text-xs">
+              <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 dark:bg-indigo-500/20 dark:text-indigo-100 dark:border-indigo-500/30">Clarification-aware</span>
+              <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 dark:bg-emerald-500/20 dark:text-emerald-100 dark:border-emerald-500/30">Deterministic SQL</span>
+              <span className="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-100 dark:bg-amber-500/20 dark:text-amber-100 dark:border-amber-500/30">Transparent debug</span>
+            </div>
+          </div>
+          <div className="px-4 py-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-400 text-white shadow-lg">
+            <p className="text-xs uppercase tracking-[0.2em] text-white/80">Stack</p>
+            <p className="font-semibold">Flask API · React UI</p>
+          </div>
+        </header>
+
+        <div className="bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 transition-colors duration-200">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-sm text-ink-600 dark:text-slate-200">
+            <p className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-emerald-500" /> Ask in natural language; we only prompt for clarifications when terms are fuzzy.</p>
+            <p className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-indigo-500" /> Toggle the debug drawer to inspect SQL and parameters.</p>
+          </div>
+        </div>
+
+        <SearchBar
+          query={query}
+          onChange={setQuery}
+          onSubmit={handleSubmitQuery}
+          loading={loading}
+        />
+
+        <div className="bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-3 transition-colors duration-200">
+          <button
+            type="button"
+            onClick={() => setShowExamples((v) => !v)}
+            className="w-full flex items-center justify-between text-sm font-semibold text-ink-800 dark:text-slate-100"
+          >
+            <span className="flex items-center gap-2">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold dark:bg-indigo-500/30 dark:text-indigo-100">?</span>
+              Quick example queries
+            </span>
+            <span className="text-xs text-ink-500">{showExamples ? "Hide" : "Show"}</span>
+          </button>
+          {showExamples && (
+            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+              {quickQueries.map((q) => (
+                <button
+                  key={q}
+                  type="button"
+                  onClick={() => {
+                    setQuery(q);
+                    loadCohort({ page: 1, clarifications: [], query: q });
+                  }}
+                  className="text-left group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-200 dark:hover:border-indigo-400 rounded-2xl p-4 transition-all shadow-sm hover:shadow-md"
+                >
+                  <p className="text-xs uppercase tracking-wide text-ink-300 dark:text-slate-400">Example query</p>
+                  <p className="text-ink-900 dark:text-slate-50 font-semibold mt-1 leading-snug group-hover:text-indigo-700 dark:group-hover:text-indigo-300">{q}</p>
+                  <span className="inline-flex items-center gap-1 text-xs text-indigo-600 dark:text-indigo-300 mt-2">Use this ↗</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
 
       {error && (
-        <div className="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-400 rounded-xl px-6 py-5 shadow-lg">
+        <div className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-500/20 dark:to-orange-500/20 border-2 border-amber-400 dark:border-amber-500 rounded-xl px-6 py-5 shadow-lg transition-colors duration-200">
           <div className="flex items-start gap-4">
             <div className="flex-shrink-0 text-3xl mt-1">⚠️</div>
             <div className="flex-1">
-              <h3 className="font-bold text-amber-900 text-lg mb-3 flex items-center gap-2">
+              <h3 className="font-bold text-amber-900 dark:text-amber-100 text-lg mb-3 flex items-center gap-2">
                 Unable to Process Query
               </h3>
               <div className="space-y-2 text-sm">
                 {error.split('\n').map((line, idx) => {
                   if (line.includes('❌')) {
                     return (
-                      <p key={idx} className="text-red-700 font-semibold bg-red-50 px-3 py-2 rounded-md border border-red-200">
+                      <p key={idx} className="text-red-700 dark:text-red-100 font-semibold bg-red-50 dark:bg-red-500/20 px-3 py-2 rounded-md border border-red-200 dark:border-red-500/50">
                         {line}
                       </p>
                     );
                   }
                   if (line.includes('✅')) {
                     return (
-                      <p key={idx} className="text-green-700 font-medium bg-green-50 px-3 py-2 rounded-md border border-green-200">
+                      <p key={idx} className="text-green-700 dark:text-green-100 font-medium bg-green-50 dark:bg-green-500/20 px-3 py-2 rounded-md border border-green-200 dark:border-green-500/50">
                         {line}
                       </p>
                     );
                   }
-                  return <p key={idx} className="text-amber-800">{line}</p>;
+                  return <p key={idx} className="text-amber-800 dark:text-amber-50">{line}</p>;
                 })}
               </div>
             </div>
@@ -170,7 +228,7 @@ export default function CohortBuilderPage() {
             loading={loading}
           />
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-            <div className="lg:col-span-3 bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+            <div className="lg:col-span-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 p-4 transition-colors duration-200">
               <PatientsTable
                 patients={result.patients}
                 page={result.page}
@@ -179,7 +237,7 @@ export default function CohortBuilderPage() {
                 loading={loading}
               />
             </div>
-            <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-100 p-4">
+            <div className="lg:col-span-2 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 p-4 transition-colors duration-200">
               <StatsCharts ageBuckets={chartData.ageBuckets} genderCounts={chartData.genderCounts} />
             </div>
           </div>
@@ -195,10 +253,10 @@ export default function CohortBuilderPage() {
       )}
 
       {debugInfo && (
-        <div className="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+        <div className="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden transition-colors duration-200">
           <button
             onClick={() => setShowDebug(!showDebug)}
-            className="w-full px-4 py-3 bg-slate-100 text-left font-medium text-slate-700 hover:bg-slate-200 flex items-center justify-between"
+            className="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 text-left font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-between"
           >
             <span>🔍 Debug Info</span>
             <span className="text-sm">{showDebug ? "▼" : "▶"}</span>
@@ -206,37 +264,37 @@ export default function CohortBuilderPage() {
           {showDebug && (
             <div className="p-4 space-y-3 text-xs font-mono">
               <div>
-                <div className="font-semibold text-slate-600 mb-1">LLM Mode</div>
-                <div className="bg-white p-2 rounded border border-slate-200">{debugInfo.llm_mode} ({debugInfo.llm_model})</div>
+                <div className="font-semibold text-slate-600 dark:text-slate-200 mb-1">LLM Mode</div>
+                <div className="bg-white dark:bg-slate-800 p-2 rounded border border-slate-200 dark:border-slate-700">{debugInfo.llm_mode} ({debugInfo.llm_model})</div>
               </div>
               <div>
-                <div className="font-semibold text-slate-600 mb-1">User Query</div>
-                <div className="bg-white p-2 rounded border border-slate-200">{debugInfo.user_query}</div>
+                <div className="font-semibold text-slate-600 dark:text-slate-200 mb-1">User Query</div>
+                <div className="bg-white dark:bg-slate-800 p-2 rounded border border-slate-200 dark:border-slate-700">{debugInfo.user_query}</div>
               </div>
               <div>
-                <div className="font-semibold text-slate-600 mb-1">LLM Raw Response</div>
-                <pre className="bg-white p-2 rounded border border-slate-200 overflow-auto max-h-40">{JSON.stringify(debugInfo.llm_raw_response, null, 2)}</pre>
+                <div className="font-semibold text-slate-600 dark:text-slate-200 mb-1">LLM Raw Response</div>
+                <pre className="bg-white dark:bg-slate-800 p-2 rounded border border-slate-200 dark:border-slate-700 overflow-auto max-h-40">{JSON.stringify(debugInfo.llm_raw_response, null, 2)}</pre>
               </div>
               {debugInfo.sql && (
                 <>
                   <div>
-                    <div className="font-semibold text-slate-600 mb-1">SQL Query</div>
-                    <pre className="bg-white p-2 rounded border border-slate-200 overflow-auto">{debugInfo.sql}</pre>
+                    <div className="font-semibold text-slate-600 dark:text-slate-200 mb-1">SQL Query</div>
+                    <pre className="bg-white dark:bg-slate-800 p-2 rounded border border-slate-200 dark:border-slate-700 overflow-auto">{debugInfo.sql}</pre>
                   </div>
                   <div>
-                    <div className="font-semibold text-slate-600 mb-1">SQL Params</div>
-                    <pre className="bg-white p-2 rounded border border-slate-200 overflow-auto">{JSON.stringify(debugInfo.sql_params, null, 2)}</pre>
+                    <div className="font-semibold text-slate-600 dark:text-slate-200 mb-1">SQL Params</div>
+                    <pre className="bg-white dark:bg-slate-800 p-2 rounded border border-slate-200 dark:border-slate-700 overflow-auto">{JSON.stringify(debugInfo.sql_params, null, 2)}</pre>
                   </div>
                   <div>
-                    <div className="font-semibold text-slate-600 mb-1">Results</div>
-                    <div className="bg-white p-2 rounded border border-slate-200">
+                    <div className="font-semibold text-slate-600 dark:text-slate-200 mb-1">Results</div>
+                    <div className="bg-white dark:bg-slate-800 p-2 rounded border border-slate-200 dark:border-slate-700">
                       Total: {debugInfo.total_patients_from_count} | Rows returned: {debugInfo.rows_returned}
                     </div>
                   </div>
                   {debugInfo.sample_row && (
                     <div>
-                      <div className="font-semibold text-slate-600 mb-1">Sample Row</div>
-                      <pre className="bg-white p-2 rounded border border-slate-200 overflow-auto max-h-40">{JSON.stringify(debugInfo.sample_row, null, 2)}</pre>
+                      <div className="font-semibold text-slate-600 dark:text-slate-200 mb-1">Sample Row</div>
+                      <pre className="bg-white dark:bg-slate-800 p-2 rounded border border-slate-200 dark:border-slate-700 overflow-auto max-h-40">{JSON.stringify(debugInfo.sample_row, null, 2)}</pre>
                     </div>
                   )}
                 </>

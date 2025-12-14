@@ -13,6 +13,30 @@ body {
   min-height: 100vh;
 }
 
+body {
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.dark {
+  color: #e5edff;
+  background-color: #0f172a;
+}
+
+.animate-fade-slide {
+  animation: fade-slide 220ms ease;
+}
+
+@keyframes fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
